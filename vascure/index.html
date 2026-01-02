@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vascure Plus</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== CONDITIONS IMAGE CAROUSEL ===== */
+    .slider-container {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .slide-text {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      font-size: 26px;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+  </style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="logo">
+    <div class="logo-v">V</div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Patient Education</a>
+    <a href="products.html">Products</a>
+    <a href="appointment.html">Appointment</a>
+    <a href="feedback.html">Feedback</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="section">
+  <h2 class="section-title">Advanced Vascular Care You Can Trust</h2>
+  <p style="text-align:center;">
+    World-class vein & vascular treatments with modern technology
+  </p>
+</section>
+
+<!-- ================= ADVANCED VEIN CARE ================= -->
+<section class="section">
+  <h2 class="section-title">Advanced Vein & Vascular Care</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="doctor.jpg" alt="Doctor" style="width:100%;border-radius:10px;">
+      <p style="margin-top:15px;">
+        Expert vascular specialists delivering painless and effective treatments.
+      </p>
+
+      <div class="social" style="margin-top:15px;">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPREHENSIVE CARE VIDEO ================= -->
+<section class="section">
+  <h2 class="section-title">Comprehensive Vascular Care</h2>
+
+  <div class="card">
+    <video width="100%" controls>
+      <source src="" type="video/mp4">
+    </video>
+    <p style="margin-top:15px;">
+      Starting with vascular problems across the world — ending with advanced solutions at our clinic.
+    </p>
+  </div>
+</section>
+
+<!-- ================= CONDITIONS IMAGE CAROUSEL (UPDATED ONLY THIS PART) ================= -->
+<section class="section">
+  <h2 class="section-title">Conditions We Manage</h2>
+
+  <div class="slider-container">
+    <div class="slider" id="slider">
+
+      <div class="slide">
+        <img src="courosel images/ChatGPT Image Nov 28, 2025, 04_25_00 PM.png">
+        <div class="slide-text">Varicose Veins</div>
+      </div>
+
+      <div class="slide">
+        <img src="courosel images/globaltrend pic.png">
+        <div class="slide-text">Venous Ulcers</div>
+      </div>
+
+      <div class="slide">
+        <img src="courosel images/iacts pic.jpeg">
+        <div class="slide-text">Deep Vein Thrombosis</div>
+      </div>
+
+      <div class="slide">
+        <img src="courosel images/pincodekart.png">
+        <div class="slide-text">Peripheral Artery Disease</div>
+      </div>
+
+      <div class="slide">
+        <img src="courosel images/stephen-phillips-hostreviews-co-uk-shr_Xn8S8QU-unsplash.jpg">
+        <div class="slide-text">Diabetic Foot</div>
+      </div>
+
+    </div>
+
+    <button class="slider-btn prev" onclick="prevSlide()">‹</button>
+    <button class="slider-btn next" onclick="nextSlide()">›</button>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section">
+  <h2 class="section-title">Patient FAQs</h2>
+
+  <div class="faq">
+    <div class="faq-item">
+      <strong>What is vascular disease?</strong>
+      <p>It affects blood vessels like veins and arteries.</p>
+    </div>
+
+    <div class="faq-item">
+      <strong>Is treatment painful?</strong>
+      <p>No, most treatments are minimally invasive.</p>
+    </div>
+
+    <div class="faq-item">
+      <strong>How soon can I recover?</strong>
+      <p>Most patients resume normal life within 48 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="section">
+  <h2 class="section-title">What Our Patients Say</h2>
+
+  <div class="cards">
+    <div class="card review">
+      “Excellent care and painless procedure.”
+      <span>– Ramesh K</span>
+    </div>
+
+    <div class="card review">
+      “Very professional doctors and staff.”
+      <span>– Anjali P</span>
+    </div>
+
+    <div class="card review">
+      “Best vascular clinic experience.”
+      <span>– Sumanth R</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOK APPOINTMENT ================= -->
+<section id="book-appointment">
+  <h2>Book an Appointment</h2>
+  <button id="bookAppointmentBtn">Book Appointment</button>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Vascure Plus. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= SLIDER SCRIPT ================= -->
+<script>
+  let index = 0;
+  const slider = document.getElementById("slider");
+  const totalSlides = slider.children.length;
+
+  function showSlide() {
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  function nextSlide() {
+    index = (index + 1) % totalSlides;
+    showSlide();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + totalSlides) % totalSlides;
+    showSlide();
+  }
+
+  setInterval(nextSlide, 4000);
+  const bookBtn = document.getElementById("bookAppointmentBtn");
+
+if (bookBtn) {
+  bookBtn.addEventListener("click", () => {
+    document.getElementById("book-appointment")
+      .scrollIntoView({ behavior: "smooth" });
+
+    setTimeout(() => {
+      window.location.href = "appointment.html";
+    }, 1500); // 1.5 sec delay
+  });
+}
+</script>
+
+</body>
+</html>

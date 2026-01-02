@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products | Vascure Plus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="logo">
+    <div class="logo-v">V</div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Patient Education</a>
+    <a href="products.html">Products</a>
+    <a href="appointment.html">Appointment</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<!-- ================= PAGE TITLE ================= -->
+<section class="section">
+  <h2 class="section-title">Vascular Care Products</h2>
+  <p style="text-align:center;">
+    Clinically recommended products for vein health & recovery
+  </p>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="section">
+  <div class="cards">
+
+    <div class="card">
+      <h3>Compression Stockings</h3>
+      <p>Improves blood flow and reduces swelling.</p>
+      <p><strong>₹1,299</strong></p>
+      <button onclick="addToCart('Compression Stockings',1299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <h3>Moisturising Cream</h3>
+      <p>For dry skin and ulcer-prone areas.</p>
+      <p><strong>₹399</strong></p>
+      <button onclick="addToCart('Moisturising Cream',399)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <h3>Varicose Relief Oil</h3>
+      <p>Soothing oil for vein discomfort.</p>
+      <p><strong>₹299</strong></p>
+      <button onclick="addToCart('Varicose Relief Oil',299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <h3>Orthopedic Slippers</h3>
+      <p>Designed for better circulation.</p>
+      <p><strong>₹999</strong></p>
+      <button onclick="addToCart('Orthopedic Slippers',999)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Vascure Plus. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= CART SCRIPT ================= -->
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartCount() {
+    document.getElementById("cartCount").innerText = cart.length;
+  }
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart");
+  }
+
+  updateCartCount();
+</script>
+
+</body>
+</html>

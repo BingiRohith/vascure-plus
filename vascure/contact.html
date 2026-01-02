@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Appointments | Vascure Plus</title>
+
+  <!-- FAVICON -->
+  <link rel="icon" href="favicon.png">
+
+  <!-- MAIN CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container header-flex">
+    <div class="brand">
+      <img src="logo.png" alt="Vascure Plus Logo">
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="care.html">Care</a>
+      <a href="treatments.html">Treatments</a>
+      <a href="team.html">Medical Team</a>
+      <a href="contact.html" class="active nav-cta">Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Appointments & Contact</h1>
+    <p>
+      Book a consultation with our vascular specialists.
+    </p>
+  </div>
+</section>
+
+<!-- ================= CONTACT + FORM ================= -->
+<section class="section">
+  <div class="container">
+
+    <div class="contact-grid">
+
+      <!-- LEFT -->
+      <div class="contact-box">
+        <h2>Clinic Information</h2>
+        <p><strong>Clinic:</strong> Vascure Plus – Vascular Care Center</p>
+        <p><strong>Location:</strong> Hyderabad</p>
+        <p><strong>Timings:</strong> 10:00 AM – 10:00 PM</p>
+        <p><strong>Phone:</strong> 9878787876</p>
+
+        <a href="https://wa.me/9198787876" target="_blank" class="btn primary">
+          WhatsApp Appointment
+        </a>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="contact-box">
+        <h2>Clinic Location</h2>
+        <iframe
+          src="https://www.google.com/maps?q=Hyderabad&output=embed"
+          width="100%"
+          height="250"
+          style="border:0;"
+          loading="lazy">
+        </iframe>
+      </div>
+
+    </div>
+
+    <!-- ================= APPOINTMENT FORM ================= -->
+    <div class="appointment-wrapper">
+      <h2>Book Appointment</h2>
+
+      <form id="appointmentForm">
+        <input type="text" id="patientName" placeholder="Patient Name" required>
+        <input type="number" id="phone" placeholder="Mobile Number" required>
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
+
+        <button type="submit" class="btn primary">Book Appointment</button>
+      </form>
+
+      <p id="successMsg" class="success-msg">
+        Appointment booked successfully ✔
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= DISCLAIMER ================= -->
+<section class="section grey">
+  <div class="container narrow">
+    <h2>Medical Disclaimer</h2>
+    <p>
+      Information on this website is for general awareness only and does not replace
+      professional medical consultation. Treatment is based on individual evaluation.
+    </p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 Vascure Plus – Vascular Care Center</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/9198787876" class="whatsapp-float" target="_blank">
+  WhatsApp
+</a>
+
+<!-- MAIN JS -->
+<script src="script.js"></script>
+
+</body>
+</html>

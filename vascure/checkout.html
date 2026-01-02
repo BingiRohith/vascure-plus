@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | Vascure Plus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="logo">
+    <div class="logo-v">V</div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<!-- ================= CHECKOUT ================= -->
+<section class="section">
+  <h2 class="section-title">Checkout</h2>
+
+  <div class="cards">
+
+    <!-- CUSTOMER DETAILS -->
+    <div class="card">
+      <h3>Customer Details</h3>
+
+      <input type="text" id="name" placeholder="Full Name" style="width:100%;padding:10px;margin-top:10px;">
+      <input type="text" id="mobile" placeholder="Mobile Number" style="width:100%;padding:10px;margin-top:10px;">
+      <input type="text" id="address" placeholder="Delivery Address" style="width:100%;padding:10px;margin-top:10px;">
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="card">
+      <h3>Order Summary</h3>
+      <div id="orderItems"></div>
+      <hr style="margin:10px 0;">
+      <strong id="orderTotal"></strong>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:30px;">
+    <button onclick="placeOrder()">Proceed to Payment</button>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Vascure Plus. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const itemsDiv = document.getElementById("orderItems");
+  const totalDiv = document.getElementById("orderTotal");
+
+  let total = 0;
+
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = "<p>Your cart is empty</p>";
+  } else {
+    cart.forEach(item => {
+      total += item.price;
+      itemsDiv.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+    });
+    totalDiv.innerText = "Total: ₹" + total;
+  }
+
+  function placeOrder() {
+    const name = document.getElementById("name").value;
+    const mobile = document.getElementById("mobile").value;
+    const address = document.getElementById("address").value;
+
+    if (!name || !mobile || !address) {
+      alert("Please fill all details");
+      return;
+    }
+
+    // Save order details temporarily
+    localStorage.setItem("orderDetails", JSON.stringify({
+      name,
+      mobile,
+      address,
+      total
+    }));
+
+    window.location.href = "payment.html";
+  }
+</script>
+
+</body>
+</html>

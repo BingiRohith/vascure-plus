@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Appointment | Vascure Plus</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      background: #f4f8fc;
+    }
+
+    .appointment-container {
+      max-width: 480px;
+      margin: 80px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .appointment-container h2 {
+      text-align: center;
+      color: #0b5ed7;
+      margin-bottom: 25px;
+    }
+
+    .appointment-container input,
+    .appointment-container button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    .appointment-container button {
+      background-color: #0b5ed7;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .appointment-container button:hover {
+      background-color: #084298;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      color: green;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="appointment-container">
+    <h2>Book an Appointment</h2>
+
+    <form id="appointmentForm">
+      <input type="text" id="name" placeholder="Patient Name" required />
+      <input type="tel" id="mobile" placeholder="Mobile Number" required />
+      <input type="date" id="date" required />
+
+      <button type="submit">Confirm Appointment</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      Appointment booked successfully! Redirecting...
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("appointmentForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        patientName: document.getElementById("name").value,
+        phone: document.getElementById("mobile").value,
+        date: document.getElementById("date").value,
+        time: "10:00 AM" // temporary default
+      };
+
+      try {
+        const response = await fetch("/api/appointments/book", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          form.reset();
+          successMsg.style.display = "block";
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 2000);
+        } else {
+          alert(result.message || "Failed to book appointment");
+        }
+
+      } catch (error) {
+        console.error("Appointment Error:", error);
+        alert("Server error. Please try again.");
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Dashboard | Vascure Plus</title>
+  <link rel="stylesheet" href="/doctor-dashboard.css" />
+</head>
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- Header -->
+   <div class="dashboard-header">
+  <h2>Doctor Dashboard</h2>
+  <div>
+    <a href="doctor-orders.html" class="btn-link">View Orders</a>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</div>
+
+
+    <!-- Appointments Table -->
+    <table id="appointmentsTable">
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Phone</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="appointmentsBody">
+        <!-- Data loads here -->
+      </tbody>
+    </table>
+
+  </div>
+
+  <script>
+    // 🔒 Check login
+    const token = localStorage.getItem("doctorToken");
+    if (!token) {
+      window.location.href = "doctor-login.html";
+    }
+
+    // 📥 Fetch appointments
+    fetch("/api/appointments/all", {
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    })
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.getElementById("appointmentsBody");
+        tbody.innerHTML = "";
+
+        if (!data || data.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" class="no-data">No appointments found</td></tr>';
+          return;
+        }
+
+        data.forEach(app => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td data-label="Patient Name">${app.patientName}</td>
+            <td data-label="Phone">${app.phone}</td>
+            <td data-label="Date">${app.date}</td>
+            <td data-label="Time">${app.time}</td>
+            <td data-label="Status">
+              <span style="color:${app.status === "pending" ? "orange" : "green"}">
+                ${app.status}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+      })
+      .catch(err => {
+        console.error("Dashboard fetch error:", err);
+        alert("Error loading appointments");
+      });
+
+    // 🚪 Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("doctorToken");
+      window.location.href = "doctor-login.html";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment | Vascure Plus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="logo">
+    <div class="logo-v">V</div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<!-- ================= PAYMENT ================= -->
+<section class="section" style="text-align:center;">
+  <h2 class="section-title">Complete Your Payment</h2>
+  <p id="summary">Loading order...</p>
+  <button id="payBtn">Pay Now</button>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Vascure Plus. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+  // Get order details safely
+  const order = JSON.parse(localStorage.getItem("orderDetails"));
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (!order || cart.length === 0) {
+    alert("Order not found. Please add products again.");
+    window.location.href = "products.html";
+  }
+
+  document.getElementById("summary").innerText =
+    "Pay ₹" + order.total + " for your order";
+
+  document.getElementById("payBtn").onclick = function () {
+
+    const options = {
+      key: "rzp_test_1DP5mmOlF5G5ag", // Razorpay TEST key
+      amount: order.total * 100, // paise
+      currency: "INR",
+      name: "Vascure Plus",
+      description: "Vascular Care Products",
+
+      handler: function (response) {
+
+        // Save order to backend
+        fetch("/api/orders/create", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: order.name,
+            mobile: order.mobile,
+            address: order.address,
+            products: cart,
+            amount: order.total,
+            paymentId: response.razorpay_payment_id
+          })
+        })
+        .then(res => res.json())
+        .then(() => {
+          alert("Payment Successful & Order Placed!");
+
+          localStorage.removeItem("cart");
+          localStorage.removeItem("orderDetails");
+
+          window.location.href = "index.html";
+        })
+        .catch(() => {
+          alert("Payment done but order save failed. Contact support.");
+        });
+      },
+
+      prefill: {
+        name: order.name,
+        contact: order.mobile
+      },
+
+      theme: {
+        color: "#2563eb"
+      }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+  };
+</script>
+
+</body>
+</html>
